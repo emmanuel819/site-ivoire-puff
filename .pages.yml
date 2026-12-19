@@ -1,0 +1,66 @@
+# Page admin de Puff-Ivoire : configuration de Pages CMS (https://app.pagescms.org).
+# Le client modifie le catalogue dans un formulaire ; Pages CMS enregistre data/catalogue.json dans GitHub,
+# puis Vercel republie le site tout seul (environ 1 minute).
+
+media:
+  input: assets/img/catalogue
+  output: /assets/img/catalogue
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: catalogue
+    label: Catalogue des puffs
+    type: file
+    path: data/catalogue.json
+    list: true
+    fields:
+      - name: marque
+        label: Marque
+        type: string
+        required: true
+        description: "Exemple : Geek Bar, Lavie, JNR. Écris toujours une marque de la même façon : le filtre « Marque » en dépend."
+      - name: modele
+        label: Modèle
+        type: string
+        required: true
+        description: "Exemple : Pulse 15000, Cube 20000 · 03"
+      - name: saveur
+        label: Saveur
+        type: string
+        description: "Exemple : Strawberry Watermelon. Laisser vide si inconnue."
+      - name: photo
+        label: Photo
+        type: image
+        description: "Photo carrée, fond blanc de préférence, moins de 300 Ko (sinon le site devient lent). Jamais de photo avec le logo ou le filigrane d'un autre vendeur."
+      - name: prix
+        label: Prix de vente (FCFA)
+        type: number
+        required: true
+      - name: ancien_prix
+        label: Ancien prix (FCFA), pour une promo
+        type: number
+        description: "À remplir seulement si ce prix a vraiment été pratiqué avant. Vide = pas de prix barré ni de badge promo."
+      - name: nicotine
+        label: Taux de nicotine
+        type: select
+        options:
+          multiple: true
+          values: ["0 %", "0,5 %", "1 %", "2 %", "3 %", "5 %"]
+      - name: bouffees
+        label: Nombre de bouffées (taffs)
+        type: number
+        description: "Exemple : 40000. Sert au filtre « Taffs »."
+      - name: infos
+        label: Infos courtes
+        type: string
+        description: "Exemple : écran · 20 ml · 650 mAh"
+      - name: en_stock
+        label: En stock
+        type: boolean
+        default: true
+        description: "Décoché = carte grisée « Rupture de stock » avec le bouton « Me prévenir du retour »."
+      - name: infos_verifiees
+        label: Infos vérifiées sur la boîte
+        type: boolean
+        default: false
+        description: "Décoché = la carte affiche « infos à vérifier »."

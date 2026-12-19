@@ -16,6 +16,7 @@
   const fcfa = (n) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, '\u00a0') + '\u00a0F';
   const WHATSAPP = '2250565115537';   // numéro du propriétaire (format international, sans +)
   const stock = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } } };
+  let resoudreCatalogue; const catalogueCharge = new Promise((r) => { resoudreCatalogue = r; });   // les chiffres de l'accueil attendent le catalogue
   let lenis = null;
   if (!reduce && window.Lenis) {
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
@@ -58,7 +59,8 @@
     pauseBt.setAttribute('aria-label', pauseVoulue ? 'Relancer la vidéo' : 'Mettre la vidéo en pause');
     if (pauseVoulue) vid.pause(); else jouer();
   });
-  function compter() {
+  function compter() { catalogueCharge.then(compterMaintenant); }
+  function compterMaintenant() {
     $$('#chiffres .n').forEach((el, k) => {
       if (el.dataset.txt || reduce || !window.gsap) { el.textContent = el.dataset.txt || (+el.dataset.n).toLocaleString('fr-FR'); return; }
       const o = { v: 0 }; gsap.to(o, { v: +el.dataset.n, duration: 2, delay: 1.1 + k * 0.1, ease: 'power4.out', onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('fr-FR'); } });
@@ -99,6 +101,64 @@
   // ===== SECTION accueil : fin =====
 
   // ===== SECTION catalogue : début =====
+  // Les produits viennent de data/catalogue.json, modifiable par le client depuis la page admin (Pages CMS).
+  // La page fabrique ici les cartes et les filtres « Marque » et « Nicotine », puis lance le reste (filtres, panier, commande).
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tranche = (k) => (k == null ? 'na' : k < 10 ? 'lt10' : k <= 20 ? '10-20' : k <= 40 ? '20-40' : '40p');
+  const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const kTxt = (k) => (k >= 10 ? Math.round(k) : String(Math.round(k * 10) / 10).replace('.', ','));
+  const pctNic = (n) => parseFloat(String(n).replace(',', '.')) || 0;
+  function carte(p, id) {
+    const prix = +p.prix || 0, ancien = +p.ancien_prix || 0, dispo = p.en_stock !== false;
+    const nic = Array.isArray(p.nicotine) ? p.nicotine.filter(Boolean) : (p.nicotine ? [p.nicotine] : []);
+    const k = +p.bouffees > 0 ? +p.bouffees / 1000 : null;
+    const saveur = (p.saveur || '').trim(), infos = (p.infos || '').trim();
+    const nom = `${p.marque} ${p.modele}` + (saveur && !/préciser/i.test(saveur) ? ` ${saveur}` : '');
+    const photo = (p.photo || '').trim(), src = /^https?:/.test(photo) ? photo : photo.replace(/^\/+/, '');
+    const vis = src ? `<div class="im"><img src="${esc(src)}" alt="${esc(nom)}" loading="lazy">`
+      : `<div class="im ty" role="img" aria-label="${esc(nom)} : photo à venir"><div><b>${k ? kTxt(k) + 'K' : '?'}</b><span>${esc(p.marque)}</span></div>`;
+    const promo = dispo && ancien > prix;
+    const badge = !dispo ? '<i class="out">Rupture de stock</i>' : promo ? `<i class="rem">−${Math.round((ancien - prix) / ancien * 100)}\u00a0%</i>` : '';
+    const nicTxt = nic.length ? 'Nicotine ' + nic.map((x) => esc(x).replace(' ', '\u00a0')).join(' / ') : 'Nicotine à vérifier';
+    const info = [k && !/bouff/i.test(infos) ? `${(+p.bouffees).toLocaleString('fr-FR')} bouffées` : '', infos].filter(Boolean).join(' · ');
+    const prixHtml = `<strong>${fcfa(prix)}</strong>` + (!dispo ? '<span class="ind">Indisponible</span>' : promo ? `<s aria-label="Ancien prix">${fcfa(ancien)}</s>` : '');
+    const bouton = dispo ? `<button class="bouton ajout" type="button" data-id="${id}" aria-pressed="false">Ajouter</button>`
+      : `<button class="bouton ajout off" type="button" data-nom="${esc(nom)}">Me prévenir du retour</button>`;
+    return `<article class="p${dispo ? '' : ' rupt'}" data-id="${id}" data-nom="${esc(nom)}" data-prix="${prix}" data-marque="${esc(p.marque)}" data-nic="${esc(nic.join('|'))}" data-taf="${tranche(k)}">
+  ${vis}${badge}</div>
+  <div class="tx"><p class="mq">${esc(p.marque)}${p.infos_verifiees ? '' : '<em>infos à vérifier</em>'}</p><h3>${esc(p.modele)}</h3>${saveur ? `<p class="sav">${esc(saveur)}</p>` : ''}${info ? `<p class="info">${esc(info)}</p>` : ''}
+  <div class="chips"><em class="nic${nic.length ? '' : ' q'}">${nicTxt}</em><em class="${k ? '' : 'q'}">${k ? kTxt(k) + 'K taffs' : 'Taffs à vérifier'}</em></div>
+  <div class="px">${prixHtml}</div>${bouton}</div>
+</article>`;
+  }
+  function rendreCatalogue(P) {
+    P = P.filter((p) => p && p.marque && p.modele);
+    const vus = {};
+    const ids = P.map((p) => { let id = slug(`${p.marque}-${p.modele}-${p.saveur || ''}`) || 'produit'; vus[id] = (vus[id] || 0) + 1; return vus[id] > 1 ? `${id}-${vus[id]}` : id; });
+    $('#prods').innerHTML = P.map((p, i) => carte(p, ids[i])).join('');
+    const bouton = (v, t) => `<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(t)}</button>`;
+    const marques = [...new Set(P.map((p) => p.marque.trim()))].sort((a, b) => a.localeCompare(b, 'fr'));
+    $('.filtres [data-cle="marque"]').insertAdjacentHTML('beforeend', marques.map((m) => bouton(m, m)).join(''));
+    const nics = [...new Set(P.flatMap((p) => (Array.isArray(p.nicotine) ? p.nicotine : [])).filter(Boolean))].sort((a, b) => pctNic(a) - pctNic(b));
+    $('.filtres [data-cle="nic"]').insertAdjacentHTML('beforeend', nics.map((n) => bouton(n, n)).join(''));
+    // chiffres de l'accueil : nombre de marques et de modèles, toujours à jour
+    $$('#chiffres .chiffre').forEach((c) => {
+      const n = $('.n[data-n]', c), t = c.textContent;
+      if (n && /Marques/.test(t)) n.dataset.n = marques.length;
+      if (n && /Modèles/.test(t)) n.dataset.n = P.length;
+    });
+  }
+  fetch('data/catalogue.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((P) => { rendreCatalogue(Array.isArray(P) ? P : []); })
+    .catch(() => {
+      $('#prods').innerHTML = `<p class="chargement">${location.protocol === 'file:'
+        ? 'Pour voir le catalogue sur ton ordinateur, ouvre le site avec ouvrir-windows.bat (ou ouvrir-mac.command).'
+        : 'Le catalogue n’a pas pu se charger. Recharge la page.'}</p>`;
+    })
+    .finally(() => { resoudreCatalogue(); suite(); });
+
+  function suite() {
   const cartes = $$('.p'), res = $('#resultat'), vide = $('#vide');
   const filtre = { marque: '*', nic: '*', taf: '*', stock: false };
   $$('.filtres .g').forEach((g) => {
@@ -199,4 +259,5 @@
     if (a.getAttribute('href') === '#') { a.title = 'Compte bientôt disponible'; a.addEventListener('click', (e) => e.preventDefault()); }
   });
   // ===== SECTION reseaux : fin =====
+  }   // fin de suite()
 })();

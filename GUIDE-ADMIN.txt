@@ -1,0 +1,38 @@
+PUFF-IVOIRE — GUIDE DE LA PAGE ADMIN
+====================================
+
+La page admin sert à modifier le catalogue sans toucher au code : ajouter une puff, changer un prix,
+faire une promo, marquer une rupture de stock. Après chaque enregistrement, le site se met à jour
+tout seul en 1 à 2 minutes.
+
+SE CONNECTER
+1. Va sur ton-site/admin (ou directement sur https://app.pagescms.org).
+2. Connecte-toi avec l'adresse e-mail qui a reçu l'invitation.
+3. Ouvre le projet du site, puis « Catalogue des puffs ».
+
+AJOUTER UNE PUFF
+1. Clique sur « Ajouter » en bas de la liste.
+2. Remplis au minimum : Marque, Modèle, Prix de vente.
+3. Ajoute la photo (carrée, fond blanc si possible, moins de 300 Ko).
+4. Coche « En stock ».
+5. Clique sur « Enregistrer » (Save).
+
+CHANGER UN PRIX OU FAIRE UNE PROMO
+- Prix de vente : le prix payé par le client.
+- Ancien prix : seulement si ce prix a vraiment été pratiqué avant. Le site affiche alors le prix barré
+  et le badge « −X % ». Pour arrêter la promo, vide le champ « Ancien prix ».
+
+RUPTURE DE STOCK
+- Décoche « En stock » : la carte devient grise avec « Rupture de stock » et le bouton
+  « Me prévenir du retour ». Recoche quand la puff revient.
+
+RETIRER UNE PUFF
+- Supprime l'élément dans la liste, puis « Enregistrer ».
+
+BONNES PRATIQUES
+- Écris toujours une marque de la même façon (« Geek Bar », pas « GeekBar » ni « geek bar ») :
+  le filtre « Marque » se fabrique à partir de ce nom.
+- Nombre de bouffées : en chiffres, par exemple 40000. Il sert au filtre « Taffs ».
+- « Infos vérifiées sur la boîte » : coche quand le taux de nicotine et les taffs ont été vérifiés.
+- N'utilise jamais une photo avec le logo ou le filigrane d'un autre vendeur.
+- Une erreur ? Chaque enregistrement est gardé dans l'historique : le développeur peut revenir en arrière.

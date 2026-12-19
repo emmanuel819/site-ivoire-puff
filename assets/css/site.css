@@ -402,3 +402,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (prefers-reduced-motion: reduce) { .accueil--video [data-in] { opacity: 1; } .hero__video { opacity: 1; transition: none; } }
 /* ===== SECTION accueil : fin ===== */
+
+/* ===== SECTION catalogue-donnees : début ===== */
+/* message affiché pendant le chargement de data/catalogue.json (ou s'il ne se charge pas) */
+.chargement { grid-column: 1 / -1; padding: 56px 0; text-align: center; color: var(--texte2); font-size: 15px; }
+/* ===== SECTION catalogue-donnees : fin ===== */

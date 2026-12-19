@@ -26,3 +26,15 @@ AVANT LA MISE EN LIGNE
 - Tester sur un vrai téléphone.
 
 VERSION 3 : accueil en vidéo (Lavie Cube 03) en arrière-plan, textes et chiffres par-dessus. Vidéo de la marque Lavie : demander l'accord de Lavie ou de ton fournisseur avant de publier, ou la remplacer par ta propre vidéo (assets/video/hero.mp4, même nom).
+
+RÉSEAUX SOCIAUX (pied de page) : ouvrir index.html avec le Bloc-notes, chercher « RÉSEAUX SOCIAUX » et remplacer les trois href="#" par les adresses des comptes TikTok, Instagram et Facebook (dans cet ordre).
+
+PAGE ADMIN (offre 1, sans back-end)
+- Les produits sont dans data/catalogue.json. La page fabrique les cartes et les filtres à partir de ce fichier.
+- Le client le modifie avec Pages CMS (configuration : .pages.yml). Guide pour le client : GUIDE-ADMIN.txt.
+- Mise en place (une seule fois, par le développeur) :
+  1. Envoyer ces fichiers sur GitHub (commit + push).
+  2. Vercel : le projet relié au dépôt republie le site à chaque changement (aucun réglage de build).
+  3. https://app.pagescms.org : se connecter avec GitHub, autoriser l'accès au dépôt, ouvrir le projet.
+  4. Dans les réglages du projet Pages CMS, inviter le client par son adresse e-mail.
+- En local, le catalogue ne s'affiche pas par double-clic sur index.html : utiliser ouvrir-windows.bat.

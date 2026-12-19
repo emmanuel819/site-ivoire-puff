@@ -1,0 +1,566 @@
+[
+  {
+    "marque": "Geek Bar",
+    "modele": "PCE 40000",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/geekbar-40000.webp",
+    "prix": 15000,
+    "ancien_prix": 19000,
+    "nicotine": [],
+    "bouffees": 40000,
+    "infos": "40 000 bouffées (inscrit sur le produit)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Geek Bar",
+    "modele": "Pulse 15000",
+    "saveur": "California Cherry",
+    "photo": "/assets/img/catalogue/geekbar-pulse15k.webp",
+    "prix": 10000,
+    "ancien_prix": 13000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 15000,
+    "infos": "16 ml · mode Pulse 7 500",
+    "en_stock": true,
+    "infos_verifiees": true
+  },
+  {
+    "marque": "Lavie",
+    "modele": "Cube 20000 · 03",
+    "saveur": "Strawberry Watermelon",
+    "photo": "/assets/img/catalogue/lavie-cube-03.webp",
+    "prix": 11000,
+    "ancien_prix": 14000,
+    "nicotine": [
+      "2 %",
+      "5 %"
+    ],
+    "bouffees": 20000,
+    "infos": "28 ml · 600 mAh",
+    "en_stock": true,
+    "infos_verifiees": true
+  },
+  {
+    "marque": "Lavie",
+    "modele": "Cube 20000 · 09",
+    "saveur": "Blueberry Raspberry Grape Ice",
+    "photo": "/assets/img/catalogue/lavie-cube-09.webp",
+    "prix": 11000,
+    "ancien_prix": 14000,
+    "nicotine": [
+      "2 %",
+      "5 %"
+    ],
+    "bouffees": 20000,
+    "infos": "28 ml · 600 mAh",
+    "en_stock": true,
+    "infos_verifiees": true
+  },
+  {
+    "marque": "Lavie",
+    "modele": "Cube 20000 · 11",
+    "saveur": "Double Apple",
+    "photo": "/assets/img/catalogue/lavie-cube-11.webp",
+    "prix": 11000,
+    "ancien_prix": 14000,
+    "nicotine": [
+      "2 %",
+      "5 %"
+    ],
+    "bouffees": 20000,
+    "infos": "28 ml · 600 mAh",
+    "en_stock": false,
+    "infos_verifiees": true
+  },
+  {
+    "marque": "Lavie",
+    "modele": "Torch 6000",
+    "saveur": "Purple Grape",
+    "photo": "/assets/img/catalogue/lavie-torch.webp",
+    "prix": 6000,
+    "ancien_prix": 7500,
+    "nicotine": [
+      "0 %",
+      "2 %",
+      "5 %"
+    ],
+    "bouffees": 6000,
+    "infos": "20 ml · 550 mAh",
+    "en_stock": true,
+    "infos_verifiees": true
+  },
+  {
+    "marque": "Wotofo",
+    "modele": "nexPOD",
+    "saveur": "Monster Ice",
+    "photo": "/assets/img/catalogue/nexpod.webp",
+    "prix": 7000,
+    "ancien_prix": 9000,
+    "nicotine": [
+      "2 %",
+      "5 %"
+    ],
+    "bouffees": 5000,
+    "infos": "pod prérempli 10 ml · 650 mAh",
+    "en_stock": true,
+    "infos_verifiees": true
+  },
+  {
+    "marque": "Wotofo",
+    "modele": "nexBar 25K",
+    "saveur": "Watermelon Ice",
+    "photo": "/assets/img/catalogue/nexbar-25k.webp",
+    "prix": 13000,
+    "ancien_prix": 16000,
+    "nicotine": [],
+    "bouffees": 25000,
+    "infos": "25 000 bouffées (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Wotofo",
+    "modele": "nex",
+    "saveur": "Energy Ice",
+    "photo": "/assets/img/catalogue/nex-energy.webp",
+    "prix": 9000,
+    "ancien_prix": 11000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "modèle à identifier",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Wotofo",
+    "modele": "nexBar",
+    "saveur": "Mentos Mint",
+    "photo": "/assets/img/catalogue/nexbar-mentos.webp",
+    "prix": 9000,
+    "ancien_prix": 11000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "modèle à identifier",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Wotofo",
+    "modele": "Wafer",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/wotofo-wafer.webp",
+    "prix": 9000,
+    "ancien_prix": 11000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "modèle à identifier",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Wotofo",
+    "modele": "nexPOD",
+    "saveur": "Caramel Tobacco",
+    "photo": "/assets/img/catalogue/nexpod-caramel.webp",
+    "prix": 7000,
+    "ancien_prix": 9000,
+    "nicotine": [],
+    "bouffees": 5000,
+    "infos": "pod prérempli · batterie",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "JNR",
+    "modele": "Falcon 16000",
+    "saveur": "Cherry Ice",
+    "photo": "/assets/img/catalogue/jnr-2.webp",
+    "prix": 9000,
+    "ancien_prix": 12000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 16000,
+    "infos": "22 ml · 850 mAh",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "JNR",
+    "modele": "Shishasip 35K",
+    "saveur": "Love 66",
+    "photo": "/assets/img/catalogue/jnr-3.webp",
+    "prix": 13000,
+    "ancien_prix": 16000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 35000,
+    "infos": "USB-C",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "JNR",
+    "modele": "Falcon 16000",
+    "saveur": "Strawberry Watermelon Ice",
+    "photo": "/assets/img/catalogue/jnr-falcon-pasteque.webp",
+    "prix": 9000,
+    "ancien_prix": 12000,
+    "nicotine": [
+      "2 %"
+    ],
+    "bouffees": 16000,
+    "infos": "2 % inscrit sur la boîte",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "JNR",
+    "modele": "Modèle à identifier",
+    "saveur": "Banana Ice",
+    "photo": "/assets/img/catalogue/jnr-banana.webp",
+    "prix": 9000,
+    "ancien_prix": 12000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "écran",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Atus",
+    "modele": "40000",
+    "saveur": "Grape Ice",
+    "photo": "/assets/img/catalogue/atus-3.webp",
+    "prix": 15000,
+    "ancien_prix": 19000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 40000,
+    "infos": "écran",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Atus",
+    "modele": "40000",
+    "saveur": "Mango Ice",
+    "photo": "/assets/img/catalogue/atus-4.webp",
+    "prix": 15000,
+    "ancien_prix": 19000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 40000,
+    "infos": "écran",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Atus",
+    "modele": "40000",
+    "saveur": "Mixed Fruit",
+    "photo": "/assets/img/catalogue/atus-2.webp",
+    "prix": 15000,
+    "ancien_prix": 19000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 40000,
+    "infos": "écran",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Atus",
+    "modele": "60000",
+    "saveur": "Blueberry Ice",
+    "photo": "/assets/img/catalogue/atus.webp",
+    "prix": 18000,
+    "ancien_prix": 22000,
+    "nicotine": [],
+    "bouffees": 60000,
+    "infos": "60 000 bouffées (inscrit au dos) · écran",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Haven",
+    "modele": "Strawberry Cranberry Cherry",
+    "saveur": "",
+    "photo": "/assets/img/catalogue/haven-3.webp",
+    "prix": 8000,
+    "ancien_prix": 10000,
+    "nicotine": [
+      "2 %"
+    ],
+    "bouffees": 12000,
+    "infos": "écran de jauge",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Haven",
+    "modele": "Grape Berries",
+    "saveur": "",
+    "photo": "/assets/img/catalogue/haven-2.webp",
+    "prix": 8000,
+    "ancien_prix": 10000,
+    "nicotine": [
+      "2 %"
+    ],
+    "bouffees": 12000,
+    "infos": "écran de jauge",
+    "en_stock": false,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Haven",
+    "modele": "Cherry Lemon Ice",
+    "saveur": "",
+    "photo": "/assets/img/catalogue/haven-cherry-lemon.webp",
+    "prix": 8000,
+    "ancien_prix": 10000,
+    "nicotine": [
+      "2 %"
+    ],
+    "bouffees": 12000,
+    "infos": "écran de jauge",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Al Fakher",
+    "modele": "Crown Bar 50K Hypermax Prime",
+    "saveur": "Blueberry Sour Raspberry",
+    "photo": "/assets/img/catalogue/alfakher-50k-prime.webp",
+    "prix": 22000,
+    "ancien_prix": 27000,
+    "nicotine": [],
+    "bouffees": 50000,
+    "infos": "kit de départ (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Al Fakher",
+    "modele": "Crown Bar 30K Hypermax Advanced",
+    "saveur": "Lemon Lime",
+    "photo": "/assets/img/catalogue/alfakher-30k-advanced.webp",
+    "prix": 14000,
+    "ancien_prix": 17000,
+    "nicotine": [],
+    "bouffees": 30000,
+    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Al Fakher",
+    "modele": "Crown Bar 30K Hypermax",
+    "saveur": "Blue Razz",
+    "photo": "/assets/img/catalogue/alfakher-30k-bluerazz.webp",
+    "prix": 14000,
+    "ancien_prix": 17000,
+    "nicotine": [
+      "0,5 %"
+    ],
+    "bouffees": 30000,
+    "infos": "20 ml · 5 mg/ml (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Al Fakher",
+    "modele": "Crown Bar 30K Cubic",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/alfakher-30k-cubic.webp",
+    "prix": 14000,
+    "ancien_prix": 17000,
+    "nicotine": [],
+    "bouffees": 30000,
+    "infos": "batterie ; réservoirs vendus séparément (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Vozol",
+    "modele": "Vista 40000",
+    "saveur": "Strawberry Mango",
+    "photo": "/assets/img/catalogue/vozol-vista-40000.webp",
+    "prix": 15000,
+    "ancien_prix": 19000,
+    "nicotine": [],
+    "bouffees": 40000,
+    "infos": "40 000 bouffées (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Vozol",
+    "modele": "Modèle à identifier",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/vozol-2.webp",
+    "prix": 11000,
+    "ancien_prix": 14000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "écran",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Vozol",
+    "modele": "Modèle à identifier",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/vozol-3.webp",
+    "prix": 11000,
+    "ancien_prix": 14000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Elf Bar",
+    "modele": "BC5000",
+    "saveur": "Strawberry Kiwi",
+    "photo": "/assets/img/catalogue/elfbar-bc5000.webp",
+    "prix": 6000,
+    "ancien_prix": 7500,
+    "nicotine": [],
+    "bouffees": 5000,
+    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "RandM",
+    "modele": "Tornado 25000",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/randm-tornado-25000.webp",
+    "prix": 13000,
+    "ancien_prix": 16000,
+    "nicotine": [],
+    "bouffees": 25000,
+    "infos": "25 000 bouffées (inscrit sur le produit)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "North",
+    "modele": "Disposable",
+    "saveur": "Blue Raspberry",
+    "photo": "/assets/img/catalogue/north-blue-raspberry.webp",
+    "prix": 6000,
+    "ancien_prix": 7500,
+    "nicotine": [],
+    "bouffees": 5000,
+    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "North",
+    "modele": "Vision",
+    "saveur": "Mighty Mint",
+    "photo": "/assets/img/catalogue/north-vision.webp",
+    "prix": 9000,
+    "ancien_prix": 11000,
+    "nicotine": [
+      "0 %"
+    ],
+    "bouffees": 15000,
+    "infos": "15 000 bouffées · sans nicotine (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "VOPK",
+    "modele": "Cool Bar 9K",
+    "saveur": "Orange Sour",
+    "photo": "/assets/img/catalogue/vopk-coolbar-orange.webp",
+    "prix": 7000,
+    "ancien_prix": 9000,
+    "nicotine": [
+      "3 %"
+    ],
+    "bouffees": 9000,
+    "infos": "airflow réglable (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "VOPK",
+    "modele": "Cool Bar 9K",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/vopk-coolbar-2.webp",
+    "prix": 7000,
+    "ancien_prix": 9000,
+    "nicotine": [],
+    "bouffees": 9000,
+    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Puff",
+    "modele": "Flow",
+    "saveur": "Cool Mint",
+    "photo": "/assets/img/catalogue/puffflow-coolmint.webp",
+    "prix": 5000,
+    "ancien_prix": 6500,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": null,
+    "infos": "5 % inscrit sur le produit",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Humo Azul",
+    "modele": "Tequila Vape 15000",
+    "saveur": "Strawberry Watermelon",
+    "photo": "/assets/img/catalogue/humoazul-1.webp",
+    "prix": 10000,
+    "ancien_prix": 13000,
+    "nicotine": [],
+    "bouffees": 15000,
+    "infos": "15 000 bouffées (inscrit sur la boîte)",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Humo Azul",
+    "modele": "Tequila Vape",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/humoazul-2.webp",
+    "prix": 10000,
+    "ancien_prix": 13000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "modèle à identifier",
+    "en_stock": true,
+    "infos_verifiees": false
+  },
+  {
+    "marque": "Waka",
+    "modele": "Modèle à identifier",
+    "saveur": "saveur à préciser",
+    "photo": "/assets/img/catalogue/waka-1.webp",
+    "prix": 8000,
+    "ancien_prix": 10000,
+    "nicotine": [],
+    "bouffees": null,
+    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false
+  }
+]
