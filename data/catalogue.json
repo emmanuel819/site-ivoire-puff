@@ -6,11 +6,11 @@
     "photo": "/assets/img/catalogue/geekbar-40000.webp",
     "prix": 15000,
     "ancien_prix": 19000,
-    "nicotine": [],
     "bouffees": 40000,
     "infos": "40 000 bouffées (inscrit sur le produit)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Geek Bar",
@@ -115,11 +115,11 @@
     "photo": "/assets/img/catalogue/nexbar-25k.webp",
     "prix": 13000,
     "ancien_prix": 16000,
-    "nicotine": [],
     "bouffees": 25000,
     "infos": "25 000 bouffées (inscrit sur la boîte)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Wotofo",
@@ -128,11 +128,10 @@
     "photo": "/assets/img/catalogue/nex-energy.webp",
     "prix": 9000,
     "ancien_prix": 11000,
-    "nicotine": [],
-    "bouffees": null,
     "infos": "modèle à identifier",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Wotofo",
@@ -141,11 +140,10 @@
     "photo": "/assets/img/catalogue/nexbar-mentos.webp",
     "prix": 9000,
     "ancien_prix": 11000,
-    "nicotine": [],
-    "bouffees": null,
     "infos": "modèle à identifier",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Wotofo",
@@ -154,11 +152,10 @@
     "photo": "/assets/img/catalogue/wotofo-wafer.webp",
     "prix": 9000,
     "ancien_prix": 11000,
-    "nicotine": [],
-    "bouffees": null,
     "infos": "modèle à identifier",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Wotofo",
@@ -167,11 +164,11 @@
     "photo": "/assets/img/catalogue/nexpod-caramel.webp",
     "prix": 7000,
     "ancien_prix": 9000,
-    "nicotine": [],
     "bouffees": 5000,
     "infos": "pod prérempli · batterie",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "JNR",
@@ -225,11 +222,10 @@
     "photo": "/assets/img/catalogue/jnr-banana.webp",
     "prix": 9000,
     "ancien_prix": 12000,
-    "nicotine": [],
-    "bouffees": null,
     "infos": "écran",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Atus",
@@ -283,16 +279,15 @@
     "photo": "/assets/img/catalogue/atus.webp",
     "prix": 18000,
     "ancien_prix": 22000,
-    "nicotine": [],
     "bouffees": 60000,
     "infos": "60 000 bouffées (inscrit au dos) · écran",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Haven",
     "modele": "Strawberry Cranberry Cherry",
-    "saveur": "",
     "photo": "/assets/img/catalogue/haven-3.webp",
     "prix": 8000,
     "ancien_prix": 10000,
@@ -307,7 +302,6 @@
   {
     "marque": "Haven",
     "modele": "Grape Berries",
-    "saveur": "",
     "photo": "/assets/img/catalogue/haven-2.webp",
     "prix": 8000,
     "ancien_prix": 10000,
@@ -322,7 +316,6 @@
   {
     "marque": "Haven",
     "modele": "Cherry Lemon Ice",
-    "saveur": "",
     "photo": "/assets/img/catalogue/haven-cherry-lemon.webp",
     "prix": 8000,
     "ancien_prix": 10000,
@@ -341,11 +334,11 @@
     "photo": "/assets/img/catalogue/alfakher-50k-prime.webp",
     "prix": 22000,
     "ancien_prix": 27000,
-    "nicotine": [],
     "bouffees": 50000,
     "infos": "kit de départ (inscrit sur la boîte)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Al Fakher",
@@ -354,11 +347,10 @@
     "photo": "/assets/img/catalogue/alfakher-30k-advanced.webp",
     "prix": 14000,
     "ancien_prix": 17000,
-    "nicotine": [],
     "bouffees": 30000,
-    "infos": "",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Al Fakher",
@@ -382,11 +374,11 @@
     "photo": "/assets/img/catalogue/alfakher-30k-cubic.webp",
     "prix": 14000,
     "ancien_prix": 17000,
-    "nicotine": [],
     "bouffees": 30000,
     "infos": "batterie ; réservoirs vendus séparément (inscrit sur la boîte)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Vozol",
@@ -395,11 +387,11 @@
     "photo": "/assets/img/catalogue/vozol-vista-40000.webp",
     "prix": 15000,
     "ancien_prix": 19000,
-    "nicotine": [],
     "bouffees": 40000,
     "infos": "40 000 bouffées (inscrit sur la boîte)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Vozol",
@@ -408,11 +400,10 @@
     "photo": "/assets/img/catalogue/vozol-2.webp",
     "prix": 11000,
     "ancien_prix": 14000,
-    "nicotine": [],
-    "bouffees": null,
     "infos": "écran",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Vozol",
@@ -421,11 +412,9 @@
     "photo": "/assets/img/catalogue/vozol-3.webp",
     "prix": 11000,
     "ancien_prix": 14000,
-    "nicotine": [],
-    "bouffees": null,
-    "infos": "",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Elf Bar",
@@ -434,11 +423,10 @@
     "photo": "/assets/img/catalogue/elfbar-bc5000.webp",
     "prix": 6000,
     "ancien_prix": 7500,
-    "nicotine": [],
     "bouffees": 5000,
-    "infos": "",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "RandM",
@@ -447,11 +435,11 @@
     "photo": "/assets/img/catalogue/randm-tornado-25000.webp",
     "prix": 13000,
     "ancien_prix": 16000,
-    "nicotine": [],
     "bouffees": 25000,
     "infos": "25 000 bouffées (inscrit sur le produit)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "North",
@@ -460,11 +448,10 @@
     "photo": "/assets/img/catalogue/north-blue-raspberry.webp",
     "prix": 6000,
     "ancien_prix": 7500,
-    "nicotine": [],
     "bouffees": 5000,
-    "infos": "",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "North",
@@ -503,11 +490,10 @@
     "photo": "/assets/img/catalogue/vopk-coolbar-2.webp",
     "prix": 7000,
     "ancien_prix": 9000,
-    "nicotine": [],
     "bouffees": 9000,
-    "infos": "",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Puff",
@@ -519,7 +505,6 @@
     "nicotine": [
       "5 %"
     ],
-    "bouffees": null,
     "infos": "5 % inscrit sur le produit",
     "en_stock": true,
     "infos_verifiees": false
@@ -531,11 +516,11 @@
     "photo": "/assets/img/catalogue/humoazul-1.webp",
     "prix": 10000,
     "ancien_prix": 13000,
-    "nicotine": [],
     "bouffees": 15000,
     "infos": "15 000 bouffées (inscrit sur la boîte)",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Humo Azul",
@@ -544,11 +529,10 @@
     "photo": "/assets/img/catalogue/humoazul-2.webp",
     "prix": 10000,
     "ancien_prix": 13000,
-    "nicotine": [],
-    "bouffees": null,
     "infos": "modèle à identifier",
     "en_stock": true,
-    "infos_verifiees": false
+    "infos_verifiees": false,
+    "nicotine": []
   },
   {
     "marque": "Waka",
@@ -557,9 +541,22 @@
     "photo": "/assets/img/catalogue/waka-1.webp",
     "prix": 8000,
     "ancien_prix": 10000,
-    "nicotine": [],
-    "bouffees": null,
-    "infos": "",
+    "en_stock": true,
+    "infos_verifiees": false,
+    "nicotine": []
+  },
+  {
+    "marque": "JNR",
+    "modele": "falcon x",
+    "saveur": "cherry",
+    "photo": "/assets/img/catalogue/puff-falcon-x-plus-28k-cherry-ice-950mah-2ml-jnr.jpg",
+    "prix": 13000,
+    "ancien_prix": 15000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 28000,
+    "infos": "5 ml",
     "en_stock": true,
     "infos_verifiees": false
   }
