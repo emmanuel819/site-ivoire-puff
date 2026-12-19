@@ -18,7 +18,7 @@ content:
         label: Marque
         type: string
         required: true
-        description: "Exemple : Geek Bar, Lavie, JNR. Écris toujours une marque de la même façon : le filtre « Marque » en dépend."
+        description: "Exemple : Geek Bar, Lavie, JNR, Atus. Si la marque existe déjà, recopie-la telle qu'elle apparaît dans les autres fiches. (Le site regroupe quand même « ATUS » et « Atus » en une seule marque.)"
       - name: modele
         label: Modèle
         type: string

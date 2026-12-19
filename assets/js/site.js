@@ -131,8 +131,23 @@
   <div class="px">${prixHtml}</div>${bouton}</div>
 </article>`;
   }
+  // Une marque écrite de plusieurs façons (« ATUS », « Atus », « Geek bar », « GeekBar », espaces en trop) ne compte
+  // qu'une fois : on compare une version simplifiée du nom, et on affiche l'orthographe la plus utilisée dans le catalogue.
+  const cleMarque = (m) => String(m).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  function unifierMarques(P) {
+    const comptes = {};
+    P.forEach((p) => { const k = cleMarque(p.marque); (comptes[k] = comptes[k] || {})[p.marque] = (comptes[k][p.marque] || 0) + 1; });
+    const nom = {};
+    Object.entries(comptes).forEach(([k, formes]) => {
+      // la forme la plus fréquente ; à égalité, celle qui n'est pas tout en majuscules
+      nom[k] = Object.entries(formes).sort((a, b) => b[1] - a[1] || (a[0] === a[0].toUpperCase()) - (b[0] === b[0].toUpperCase()))[0][0];
+    });
+    P.forEach((p) => { p.marque = nom[cleMarque(p.marque)]; });
+  }
   function rendreCatalogue(P) {
-    P = P.filter((p) => p && p.marque && p.modele);
+    P = P.filter((p) => p && String(p.marque || '').trim() && String(p.modele || '').trim())
+      .map((p) => ({ ...p, marque: String(p.marque).trim().replace(/\s+/g, ' '), modele: String(p.modele).trim().replace(/\s+/g, ' ') }));
+    unifierMarques(P);
     const vus = {};
     const ids = P.map((p) => { let id = slug(`${p.marque}-${p.modele}-${p.saveur || ''}`) || 'produit'; vus[id] = (vus[id] || 0) + 1; return vus[id] > 1 ? `${id}-${vus[id]}` : id; });
     $('#prods').innerHTML = P.map((p, i) => carte(p, ids[i])).join('');
