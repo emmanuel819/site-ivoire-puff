@@ -1,0 +1,28 @@
+PUFF-IVOIRE — maquette locale, VERSION 2 : accueil fixe, sans film au défilement (style B « Fil ambre »)
+
+OUVRIR LE SITE
+- Le plus simple : double-clic sur index.html (cette version a seulement une courte vidéo d'accueil).
+- Avec VS Code : installe l'extension « Live Server », ouvre ce dossier, clic droit sur index.html > « Open with Live Server ».
+- Avec Python : dans ce dossier, lance  python -m http.server 8000  puis ouvre http://localhost:8000
+- Windows : double-clic sur ouvrir-windows.bat (Python requis).  Mac : double-clic sur ouvrir-mac.command.
+
+CONTENU
+index.html            la page
+assets/css/site.css   le style (sections repérées « SECTION nom »)
+assets/js/site.js     l'animation d'accueil, les filtres, le panier, la commande WhatsApp
+
+MODE JOUR / NUIT
+Le bouton soleil / lune en haut à droite change l'éclairage de tout le site, image d'accueil comprise. Le choix est gardé sur l'appareil.
+Couleurs du mode jour : bloc « SECTION jour » à la fin de assets/css/site.css.
+assets/img/           image d'accueil (nuit et jour) et photos du catalogue
+
+AVANT LA MISE EN LIGNE
+- Photos du catalogue : remplacer par les photos officielles du fournisseur.
+- Prix, prix barrés (seulement s'ils ont vraiment été pratiqués), taux de nicotine, délai de livraison : confirmer.
+- Modèles marqués « infos à vérifier » : compléter avec la boîte.
+- Adresse, e-mail, mentions légales : compléter.
+- Retirer « noindex » et les mentions « maquette ».
+- Faire vérifier par un juriste : la loi ivoirienne n° 2019-676 interdit la publicité pour le tabac et le vapotage.
+- Tester sur un vrai téléphone.
+
+VERSION 3 : accueil en vidéo (Lavie Cube 03) en arrière-plan, textes et chiffres par-dessus. Vidéo de la marque Lavie : demander l'accord de Lavie ou de ton fournisseur avant de publier, ou la remplacer par ta propre vidéo (assets/video/hero.mp4, même nom).
