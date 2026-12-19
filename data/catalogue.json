@@ -559,5 +559,20 @@
     "infos": "5 ml",
     "en_stock": true,
     "infos_verifiees": false
+  },
+  {
+    "marque": "ATUS",
+    "modele": "Vape ",
+    "saveur": "Bleu Berry ",
+    "photo": "/assets/img/catalogue/IMG_1365.jpeg",
+    "prix": 12000,
+    "ancien_prix": 16000,
+    "nicotine": [
+      "5 %"
+    ],
+    "bouffees": 45000,
+    "infos": "5 ml",
+    "en_stock": true,
+    "infos_verifiees": false
   }
 ]
