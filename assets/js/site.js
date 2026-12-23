@@ -1,9 +1,6 @@
-/* Puff-Ivoire — moteur de la page, VERSION 2 : accueil fixe animé au chargement, sans film au défilement (style B « Fil ambre »).
-   FILM : film calculé depuis la maquette 3D (720 images à 24 i/s). La révélation (plan 1, 0 → T1) se joue seule après la
-   vérification d'âge ; ensuite le défilement fait avancer le film (plans 2 à 6), lissé à chaque image, jamais bloqué.
-   Fin du film (face) → transition pilotée par le défilement : mot géant IVOIRE derrière la puff, recul, 4 chiffres,
-   pause de lecture, puis la puff s'éloigne dans le noir. Ensuite : catalogue (filtres, panier), étapes, commande par
-   WhatsApp, questions. Repères « SECTION nom : début / fin » identiques dans index.html et site.css. */
+/* MK — moteur de la page : vidéo d'accueil et chiffres, mode jour / nuit, vérification d'âge, catalogue lu dans
+   data/catalogue.json (cartes, filtres Modèle / nicotine / taffs / stock, prix barrés), panier et commande par WhatsApp,
+   questions. Repères « SECTION nom : début / fin » identiques dans index.html et site.css. */
 (() => {
   // ===== SECTION commun : début =====
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,9 +29,9 @@
   // ===== SECTION age : début =====
   // vente interdite aux mineurs : on confirme l'âge avant tout ; le choix est gardé sur l'appareil
   const age = $('#age');
-  let ageOk = stock.get('pi_age') === '1';
+  let ageOk = stock.get('mk_age') === '1';
   if (ageOk) age.hidden = true; else document.documentElement.style.overflow = 'hidden';
-  $('#ageOui').addEventListener('click', () => { ageOk = true; stock.set('pi_age', '1'); age.hidden = true; document.documentElement.style.overflow = ''; lancerAccueil(); });
+  $('#ageOui').addEventListener('click', () => { ageOk = true; stock.set('mk_age', '1'); age.hidden = true; document.documentElement.style.overflow = ''; lancerAccueil(); });
   $('#ageNon').addEventListener('click', () => { $('#ageTxt').textContent = 'Ce site est réservé aux personnes majeures. Merci de ta visite.'; $('#ageChoix').hidden = true; });
   // ===== SECTION age : fin =====
 
@@ -95,7 +92,7 @@
     const root = document.documentElement, jour = modeCourant() !== 'jour';
     root.classList.add('mode-transition');
     if (jour) root.dataset.mode = 'jour'; else delete root.dataset.mode;
-    stock.set('pi_mode', jour ? 'jour' : 'nuit'); majMode();
+    stock.set('mk_mode', jour ? 'jour' : 'nuit'); majMode();
     setTimeout(() => root.classList.remove('mode-transition'), 600);
   });
   // ===== SECTION accueil : fin =====
@@ -124,7 +121,7 @@
     const prixHtml = `<strong>${fcfa(prix)}</strong>` + (!dispo ? '<span class="ind">Indisponible</span>' : promo ? `<s aria-label="Ancien prix">${fcfa(ancien)}</s>` : '');
     const bouton = dispo ? `<button class="bouton ajout" type="button" data-id="${id}" aria-pressed="false">Ajouter</button>`
       : `<button class="bouton ajout off" type="button" data-nom="${esc(nom)}">Me prévenir du retour</button>`;
-    return `<article class="p${dispo ? '' : ' rupt'}" data-id="${id}" data-nom="${esc(nom)}" data-prix="${prix}" data-marque="${esc(p.marque)}" data-nic="${esc(nic.join('|'))}" data-taf="${tranche(k)}">
+    return `<article class="p${dispo ? '' : ' rupt'}" data-id="${id}" data-nom="${esc(nom)}" data-prix="${prix}" data-marque="${esc(p.marque)}" data-modele="${esc(p.marque + ' ' + p.modele)}" data-nic="${esc(nic.join('|'))}" data-taf="${tranche(k)}">
   ${vis}${badge}</div>
   <div class="tx"><p class="mq">${esc(p.marque)}${p.infos_verifiees ? '' : '<em>infos à vérifier</em>'}</p><h3>${esc(p.modele)}</h3>${saveur ? `<p class="sav">${esc(saveur)}</p>` : ''}${info ? `<p class="info">${esc(info)}</p>` : ''}
   <div class="chips"><em class="nic${nic.length ? '' : ' q'}">${nicTxt}</em><em class="${k ? '' : 'q'}">${k ? kTxt(k) + 'K taffs' : 'Taffs à vérifier'}</em></div>
@@ -156,11 +153,23 @@
     $('.filtres [data-cle="marque"]').insertAdjacentHTML('beforeend', marques.map((m) => bouton(m, m)).join(''));
     const nics = [...new Set(P.flatMap((p) => (Array.isArray(p.nicotine) ? p.nicotine : [])).filter(Boolean))].sort((a, b) => pctNic(a) - pctNic(b));
     $('.filtres [data-cle="nic"]').insertAdjacentHTML('beforeend', nics.map((n) => bouton(n, n)).join(''));
-    // chiffres de l'accueil : nombre de marques et de modèles, toujours à jour
+    // filtre « Modèle » (marque + modèle), puis on cache les filtres qui n'ont qu'un seul choix possible
+    const modeles = [...new Set(P.map((p) => `${p.marque} ${p.modele}`))].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+    $('.filtres [data-cle="modele"]').insertAdjacentHTML('beforeend', modeles.map((m) => bouton(m, m)).join(''));
+    const tranches = new Set(P.map((p) => tranche(+p.bouffees > 0 ? +p.bouffees / 1000 : null)));
+    $$('.filtres [data-cle="taf"] button[data-v]').forEach((b) => { if (b.dataset.v !== '*' && !tranches.has(b.dataset.v)) b.style.display = 'none'; });
+    $$('.filtres .g[data-cle]').forEach((g) => {
+      if (g.dataset.cle === 'stock') return;
+      const choix = $$('button[data-v]', g).filter((b) => b.dataset.v !== '*' && b.style.display !== 'none');
+      if (choix.length < 2) g.style.display = 'none';
+    });
+    // chiffres de l'accueil, toujours à jour : marques, modèles, saveurs (une fiche = une saveur)
     $$('#chiffres .chiffre').forEach((c) => {
       const n = $('.n[data-n]', c), t = c.textContent;
-      if (n && /Marques/.test(t)) n.dataset.n = marques.length;
-      if (n && /Modèles/.test(t)) n.dataset.n = P.length;
+      if (!n) return;
+      if (/Marques/.test(t)) n.dataset.n = marques.length;
+      else if (/Saveurs/.test(t)) n.dataset.n = P.length;
+      else if (/Modèles/.test(t)) n.dataset.n = modeles.length;
     });
   }
   fetch('data/catalogue.json', { cache: 'no-cache' })
@@ -175,7 +184,7 @@
 
   function suite() {
   const cartes = $$('.p'), res = $('#resultat'), vide = $('#vide');
-  const filtre = { marque: '*', nic: '*', taf: '*', stock: false };
+  const filtre = { marque: '*', modele: '*', nic: '*', taf: '*', stock: false };
   $$('.filtres .g').forEach((g) => {
     const cle = g.dataset.cle, bts = $$('button', g);
     bts.forEach((b) => b.addEventListener('click', () => {
@@ -187,11 +196,11 @@
   function appliquer() {
     let n = 0;
     cartes.forEach((p) => {
-      const ok = (filtre.marque === '*' || p.dataset.marque === filtre.marque) && (filtre.nic === '*' || p.dataset.nic.split('|').includes(filtre.nic))
+      const ok = (filtre.marque === '*' || p.dataset.marque === filtre.marque) && (filtre.modele === '*' || p.dataset.modele === filtre.modele) && (filtre.nic === '*' || p.dataset.nic.split('|').includes(filtre.nic))
         && (filtre.taf === '*' || p.dataset.taf === filtre.taf) && !(filtre.stock && p.classList.contains('rupt'));
       p.classList.toggle('cache', !ok); if (ok) { n++; p.classList.add('vu'); }
     });
-    res.textContent = `${n} modèle${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}`;
+    res.textContent = `${n} article${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}`;
     vide.hidden = n > 0;
   }
   appliquer();
@@ -205,11 +214,11 @@
   // ===== SECTION panier : début =====
   const PROD = Object.fromEntries(cartes.map((p) => [p.dataset.id, { nom: p.dataset.nom, prix: +p.dataset.prix }]));
   let panier = {};
-  try { panier = JSON.parse(stock.get('pi_panier') || '{}'); } catch (e) { panier = {}; }
+  try { panier = JSON.parse(stock.get('mk_panier') || '{}'); } catch (e) { panier = {}; }
   Object.keys(panier).forEach((id) => { if (!PROD[id]) delete panier[id]; });
   const barre = $('#panier'), barreTxt = $('#panierTxt'), recap = $('#recapListe'), total = $('#recapTotal'), recapVide = $('#recapVide');
   function majPanier() {
-    stock.set('pi_panier', JSON.stringify(panier));
+    stock.set('mk_panier', JSON.stringify(panier));
     const ids = Object.keys(panier), nb = ids.reduce((a, id) => a + panier[id], 0), som = ids.reduce((a, id) => a + panier[id] * PROD[id].prix, 0);
     barreTxt.innerHTML = `Ma commande · ${nb} article${nb > 1 ? 's' : ''} · <b>${fcfa(som)}</b>`;
     const enCommande = $('#commande').getBoundingClientRect().top < innerHeight * 0.6;
@@ -228,7 +237,7 @@
   majPanier();
   // rupture de stock : message WhatsApp prêt pour être prévenu du retour
   $$('.ajout.off').forEach((b) => b.addEventListener('click', () => {
-    const txt = `Bonjour Puff-Ivoire, prévenez-moi quand la ${b.dataset.nom} revient en stock. Merci !`;
+    const txt = `Bonjour MK, prévenez-moi quand la ${b.dataset.nom} revient en stock. Merci !`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
   }));
   // ===== SECTION panier : fin =====
@@ -251,11 +260,11 @@
     if (!ids.length) { etat.textContent = 'Ton panier est vide : ajoute au moins une puff dans le catalogue.'; etat.hidden = false; return; }
     const lignes = ids.map((id) => `• ${panier[id]} × ${PROD[id].nom} — ${fcfa(panier[id] * PROD[id].prix)}`);
     const som = ids.reduce((a, id) => a + panier[id] * PROD[id].prix, 0);
-    const msg = [`Bonjour Puff-Ivoire, je souhaite commander :`, ...lignes, `Total indicatif : ${fcfa(som)}`, '',
+    const msg = [`Bonjour MK, je souhaite commander :`, ...lignes, `Total indicatif : ${fcfa(som)}`, '',
       `Nom : ${d.get('nom')}`, `Téléphone : ${d.get('tel')}`, `Commune : ${d.get('commune')}`, `Adresse / repère : ${d.get('adresse')}`,
       `Paiement : ${d.get('paiement')}`, d.get('message') ? `Note : ${d.get('message')}` : '', `Je confirme avoir 18 ans ou plus.`].filter(Boolean).join('\n');
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    etat.textContent = 'WhatsApp s’ouvre avec ta commande déjà écrite : envoie le message pour la confirmer. Puff-Ivoire te répond pour le délai et le prix final.';
+    etat.textContent = 'WhatsApp s’ouvre avec ta commande déjà écrite : envoie le message pour la confirmer. MK te répond pour le délai et le prix final.';
     etat.hidden = false;
   });
   // ===== SECTION commande : fin =====

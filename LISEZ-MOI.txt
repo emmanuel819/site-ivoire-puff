@@ -1,40 +1,35 @@
-PUFF-IVOIRE — maquette locale, VERSION 2 : accueil fixe, sans film au défilement (style B « Fil ambre »)
+MK — site de vente de puffs ATUS à Abidjan (aperçu, avant mise en ligne)
 
 OUVRIR LE SITE
-- Le plus simple : double-clic sur index.html (cette version a seulement une courte vidéo d'accueil).
-- Avec VS Code : installe l'extension « Live Server », ouvre ce dossier, clic droit sur index.html > « Open with Live Server ».
-- Avec Python : dans ce dossier, lance  python -m http.server 8000  puis ouvre http://localhost:8000
 - Windows : double-clic sur ouvrir-windows.bat (Python requis).  Mac : double-clic sur ouvrir-mac.command.
+- Avec VS Code : extension « Live Server », clic droit sur index.html > « Open with Live Server ».
+- Avec Python : dans ce dossier, lance  python -m http.server 8000  puis ouvre http://localhost:8000
+- Le catalogue ne s'affiche pas par simple double-clic sur index.html : utiliser une des méthodes ci-dessus.
 
 CONTENU
-index.html            la page
-assets/css/site.css   le style (sections repérées « SECTION nom »)
-assets/js/site.js     l'animation d'accueil, les filtres, le panier, la commande WhatsApp
+index.html               la page
+assets/css/site.css      le style (sections repérées « SECTION nom »)
+assets/js/site.js        vidéo d'accueil, filtres, panier, commande WhatsApp
+data/catalogue.json      les produits (modifiés par le client avec Pages CMS)
+assets/img/catalogue/    photos des produits
+assets/img/logo/         logo MK (blanc, noir, icône)
+assets/video/hero.mp4    vidéo d'accueil : les sept puffs ATUS 100K en arc, animées en boucle (3D faite à partir de l'affiche MK)
 
 MODE JOUR / NUIT
-Le bouton soleil / lune en haut à droite change l'éclairage de tout le site, image d'accueil comprise. Le choix est gardé sur l'appareil.
+Le bouton soleil / lune en haut à droite change l'éclairage de tout le site. Le choix est gardé sur l'appareil.
 Couleurs du mode jour : bloc « SECTION jour » à la fin de assets/css/site.css.
-assets/img/           image d'accueil (nuit et jour) et photos du catalogue
 
 AVANT LA MISE EN LIGNE
-- Photos du catalogue : remplacer par les photos officielles du fournisseur.
-- Prix, prix barrés (seulement s'ils ont vraiment été pratiqués), taux de nicotine, délai de livraison : confirmer.
-- Modèles marqués « infos à vérifier » : compléter avec la boîte.
+- Prix : 6 500 F (ATUS 70 000) et 8 000 F (ATUS 100K). Prix barré : à remplir dans la page admin (champ « Ancien prix ») seulement s'il a vraiment été pratiqué avant ; le badge −X % s'affiche alors tout seul.
+- Taux de nicotine des deux modèles : à confirmer (affichés « à vérifier »).
+- Photos : faites à partir de l'affiche MK ; les remplacer par les photos du fournisseur dès qu'elles existent.
 - Adresse, e-mail, mentions légales : compléter.
-- Retirer « noindex » et les mentions « maquette ».
-- Faire vérifier par un juriste : la loi ivoirienne n° 2019-676 interdit la publicité pour le tabac et le vapotage.
+- Faire vérifier par un juriste : la loi ivoirienne n° 2019-676 encadre la publicité pour le tabac et le vapotage.
 - Tester sur un vrai téléphone.
 
-VERSION 3 : accueil en vidéo (Lavie Cube 03) en arrière-plan, textes et chiffres par-dessus. Vidéo de la marque Lavie : demander l'accord de Lavie ou de ton fournisseur avant de publier, ou la remplacer par ta propre vidéo (assets/video/hero.mp4, même nom).
+RÉSEAUX SOCIAUX (pied de page) : ouvrir index.html avec le Bloc-notes, chercher « RÉSEAUX SOCIAUX » et remplacer les href="#" par les adresses des comptes TikTok, Instagram, Facebook et du groupe WhatsApp (dans cet ordre).
 
-RÉSEAUX SOCIAUX (pied de page) : ouvrir index.html avec le Bloc-notes, chercher « RÉSEAUX SOCIAUX » et remplacer les trois href="#" par les adresses des comptes TikTok, Instagram et Facebook (dans cet ordre).
-
-PAGE ADMIN (offre 1, sans back-end)
+PAGE ADMIN (sans back-end)
 - Les produits sont dans data/catalogue.json. La page fabrique les cartes et les filtres à partir de ce fichier.
 - Le client le modifie avec Pages CMS (configuration : .pages.yml). Guide pour le client : GUIDE-ADMIN.txt.
-- Mise en place (une seule fois, par le développeur) :
-  1. Envoyer ces fichiers sur GitHub (commit + push).
-  2. Vercel : le projet relié au dépôt republie le site à chaque changement (aucun réglage de build).
-  3. https://app.pagescms.org : se connecter avec GitHub, autoriser l'accès au dépôt, ouvrir le projet.
-  4. Dans les réglages du projet Pages CMS, inviter le client par son adresse e-mail.
-- En local, le catalogue ne s'affiche pas par double-clic sur index.html : utiliser ouvrir-windows.bat.
+- Chaque modification enregistrée sur GitHub est republiée par Vercel en environ 1 minute.

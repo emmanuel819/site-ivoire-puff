@@ -1,19 +1,19 @@
   <!doctype html>
 
     <html lang="fr">
-    <!-- Puff-Ivoire — maquette locale, version 2 (accueil fixe, sans film au défilement), style B « Fil ambre ». Construite par build_site.py ; repères « SECTION nom » identiques dans site.css et site.js. -->
+    <!-- MK — site de vente de puffs ATUS à Abidjan : accueil en vidéo, catalogue (data/catalogue.json), commande WhatsApp. Style « Fil ambre » ; repères « SECTION nom » identiques dans site.css et site.js. -->
      
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <title>Puff-Ivoire — Puffs d’origine livrées vite à Abidjan</title>
-    <meta name="description" content="Puff-Ivoire : puffs de marque (Geek Bar, Lavie, JNR, Atus, Wotofo…) livrées à Abidjan, commande en 1 minute sur WhatsApp, paiement à la livraison. Réservé aux adultes.">
+    <title>MK — Puffs Atus livrées vite à Abidjan</title>
+    <meta name="description" content="MK : puffs Atus 70 000 et 100K livrées à Abidjan, commande en 1 minute sur WhatsApp, paiement à la livraison. Réservé aux adultes.">
     <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="dark">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23000%22/%3E%3Crect x=%229%22 y=%225%22 width=%2214%22 height=%2223%22 rx=%225%22 fill=%22%23222%22/%3E%3Crect x=%2215.2%22 y=%2214%22 width=%221.6%22 height=%2210%22 fill=%22%23ff9f0a%22/%3E%3C/svg%3E">
-    <script>try{if(localStorage.getItem("pi_mode")==="jour")document.documentElement.dataset.mode="jour"}catch(e){}</script>
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo/mk-icone.svg">
+    <script>try{if(localStorage.getItem("mk_mode")==="jour")document.documentElement.dataset.mode="jour"}catch(e){}</script>
     <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=v4-1">
+    <link rel="stylesheet" href="assets/css/site.css?v=mk-3">
   </head>
 
   <body>
@@ -21,7 +21,7 @@
   <!-- ===== SECTION age : début ===== -->
   <div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="ageT">
     <div class="age__boite">
-      <p class="sur">Puff-Ivoire</p>
+      <p class="sur">MK</p>
       <h2 id="ageT">As-tu 18 ans ou plus&nbsp;?</h2>
       <p id="ageTxt">Ce site vend des produits contenant de la nicotine. Leur vente est interdite aux mineurs.</p>
       <div class="age__choix" id="ageChoix"><button class="bouton bouton--plein" id="ageOui" type="button">Oui, j’ai 18 ans ou +</button><button class="bouton" id="ageNon" type="button">Non</button></div>
@@ -32,7 +32,7 @@
   <!-- ===== SECTION commun : début ===== -->
   <header class="gnav" id="gnav">
 
-    <a class="gnav__logo" href="#accueil" aria-label="Puff-Ivoire, retour au début">Puff<span>—</span>Ivoire</a>
+    <a class="gnav__logo" href="#accueil" aria-label="MK, retour au début"><svg viewBox="-40 -1175 1233 1214" aria-hidden="true" focusable="false"><g transform="scale(1,-1)" fill="currentColor"><path d="M20 0V660H273L322 140H325L368 660H612V0H467V520H464L392 0H240L168 520H165V0Z"/><path transform="translate(667,0)" d="M20 0V660H174V362Q191 387 203.5 415.5Q216 444 225.0 479.5Q234 515 240.0 559.5Q246 604 250 660H421Q418 604 406.5 553.0Q395 502 373.5 459.0Q352 416 320.5 382.5Q289 349 246 327V320Q278 319 305.0 313.0Q332 307 352.5 292.5Q373 278 386.0 250.0Q399 222 403 177L421 0H261L252 121Q248 178 241.0 209.0Q234 240 220.0 252.0Q206 264 182 264H174V0Z"/></g><path d="M976.7 -706.1 L980.8 -713.0 L983.4 -718.4 L985.3 -723.2 L986.9 -727.6 L988.1 -731.6 L989.1 -735.4 L990.0 -739.3 L990.9 -743.3 L991.5 -747.7 L992.0 -752.5 L992.3 -757.7 L992.2 -763.3 L991.9 -769.3 L991.3 -775.7 L990.3 -782.5 L989.1 -789.5 L987.6 -796.6 L985.9 -804.0 L983.6 -811.2 L980.2 -818.0 L976.7 -824.7 L973.2 -831.6 L969.7 -838.5 L966.4 -845.5 L963.2 -852.6 L960.3 -859.7 L957.6 -867.0 L955.3 -874.3 L953.4 -881.7 L951.9 -889.3 L951.0 -897.0 L950.8 -904.7 L951.2 -912.5 L952.4 -920.4 L954.4 -928.2 L957.2 -936.0 L961.0 -943.7 L965.6 -951.3 L971.1 -958.7 L977.5 -965.9 L982.9 -971.4 L988.4 -976.6 L993.9 -981.4 L999.4 -986.0 L1004.9 -990.2 L1010.4 -994.1 L1015.9 -997.8 L1021.3 -1001.3 L1026.6 -1004.5 L1031.9 -1007.5 L1037.2 -1010.3 L1042.3 -1013.0 L1047.3 -1015.5 L1052.2 -1017.9 L1057.0 -1020.2 L1061.6 -1022.4 L1066.1 -1024.5 L1070.4 -1026.6 L1074.6 -1028.7 L1078.6 -1030.7 L1082.4 -1032.7 L1086.0 -1034.8 L1089.4 -1036.9 L1092.6 -1039.0 L1095.5 -1041.2 L1098.3 -1043.5 L1100.8 -1045.9 L1103.1 -1048.4 L1105.2 -1051.1 L1107.0 -1054.0 L1108.6 -1057.1 L1109.9 -1060.4 L1111.0 -1064.0 L1111.8 -1068.0 L1112.3 -1072.2 L1112.4 -1076.8 L1112.2 -1081.8 L1111.6 -1087.1 L1110.7 -1092.8 L1109.5 -1098.9 L1109.5 -1098.9 L1111.5 -1093.0 L1113.1 -1087.4 L1114.3 -1082.1 L1115.2 -1077.0 L1115.6 -1072.2 L1115.7 -1067.7 L1115.5 -1063.3 L1114.9 -1059.1 L1114.0 -1055.1 L1112.7 -1051.3 L1111.1 -1047.6 L1109.1 -1044.1 L1106.9 -1040.8 L1104.4 -1037.6 L1101.6 -1034.5 L1098.6 -1031.6 L1095.4 -1028.7 L1092.0 -1026.0 L1088.4 -1023.3 L1084.6 -1020.7 L1080.7 -1018.1 L1076.7 -1015.5 L1072.5 -1012.9 L1068.2 -1010.3 L1063.8 -1007.6 L1059.3 -1004.9 L1054.8 -1002.1 L1050.1 -999.2 L1045.5 -996.2 L1040.8 -993.1 L1036.0 -989.8 L1031.3 -986.4 L1026.5 -982.8 L1021.8 -979.0 L1017.0 -975.0 L1012.3 -970.8 L1007.6 -966.4 L1003.0 -961.7 L998.4 -956.7 L993.9 -951.4 L988.9 -945.0 L984.9 -938.9 L981.8 -933.0 L979.4 -927.3 L977.8 -921.7 L976.8 -916.2 L976.4 -910.7 L976.5 -905.3 L977.2 -899.8 L978.2 -894.2 L979.7 -888.5 L981.7 -882.8 L984.0 -876.9 L986.6 -871.0 L989.6 -864.9 L992.9 -858.8 L996.4 -852.5 L1000.0 -846.2 L1003.8 -839.8 L1007.7 -833.3 L1011.7 -826.7 L1016.7 -820.6 L1022.1 -814.5 L1027.4 -808.3 L1032.6 -801.8 L1037.6 -794.9 L1042.3 -787.8 L1046.6 -780.1 L1050.4 -772.0 L1053.6 -763.4 L1056.1 -754.3 L1057.6 -744.7 L1058.1 -734.7 L1057.4 -724.4 L1055.5 -714.0 L1052.3 -703.7 L1047.7 -693.6 L1041.9 -683.8 L1035.0 -674.5 L1027.7 -666.7Z" fill="var(--ambre)"/></svg></a>
     <nav class="gnav__liens" aria-label="Navigation"><a href="#catalogue">Catalogue</a><a href="#etapes">Livraison</a><a href="#questions">Questions</a></nav>
     <div class="gnav__droite">
       <button class="mode" id="modeBt" type="button" aria-pressed="false" aria-label="Passer en mode jour" title="Mode jour / mode nuit">
@@ -48,8 +48,8 @@
     <!-- ===== SECTION accueil : début ===== -->
     <section class="accueil accueil--video" id="accueil" aria-labelledby="accT">
       <div class="hero" id="hero">
-        <video class="hero__video" id="heroVid" muted loop playsinline preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" tabindex="-1">
-          <source src="assets/video/hero.mp4" type="video/mp4">
+        <video class="hero__video" id="heroVid" muted loop playsinline preload="auto" poster="assets/img/hero-poster.webp?v=mk-3" aria-hidden="true" tabindex="-1">
+          <source src="assets/video/hero.mp4?v=mk-3" type="video/mp4">
         </video>
         <div class="hero__voile" aria-hidden="true"></div>
         <div class="hero__texte">
@@ -60,8 +60,8 @@
         </div>
         <div class="hero__chiffres" id="chiffres">
           <div class="chiffre" data-in><b><span class="n" data-txt="1">1</span><sup>h*</sup></b><span>Livraison à Abidjan</span></div>
-          <div class="chiffre" data-in><b><span class="n" data-n="15">0</span></b><span>Marques d’origine</span></div>
-          <div class="chiffre" data-in><b><span class="n" data-n="40">0</span></b><span>Modèles au catalogue</span></div>
+          <div class="chiffre" data-in><b><span class="n" data-n="15">0</span></b><span>Modèles</span></div>
+          <div class="chiffre" data-in><b><span class="n" data-n="40">0</span></b><span>Saveurs disponibles</span></div>
           <div class="chiffre" data-in><b><span class="n" data-txt="18">18</span><sup>+</sup></b><span>Vente réservée aux adultes</span></div>
         </div>
         <!-- <p class="hero__note" data-in>* Délai à confirmer. Vidéo : Lavie Cube 03, images de la marque Lavie (accord à obtenir avant la mise en ligne).</p> -->
@@ -73,7 +73,7 @@
     <!-- ===== SECTION catalogue : début ===== -->
     <section class="section catalogue" id="catalogue" aria-labelledby="catT">
       <div class="tete"><h2 class="grand" id="catT">Catalogue</h2><p>Puffs d’origine, livrées à Abidjan, payées à la livraison.</p></div>
-      <div class="filtres"><div class="g" data-cle="marque" role="group" aria-label="Marque"><span class="gl">Marque</span><button type="button" data-v="*" aria-pressed="true">Toutes</button></div><div class="g" data-cle="nic" role="group" aria-label="Nicotine"><span class="gl">Nicotine</span><button type="button" data-v="*" aria-pressed="true">Tous</button></div><div class="g" data-cle="taf" role="group" aria-label="Taffs"><span class="gl">Taffs</span><button type="button" data-v="*" aria-pressed="true">Tous</button><button type="button" data-v="lt10" aria-pressed="false">&lt; 10K</button><button type="button" data-v="10-20" aria-pressed="false">10K – 20K</button><button type="button" data-v="20-40" aria-pressed="false">25K – 40K</button><button type="button" data-v="40p" aria-pressed="false">50K +</button></div><div class="g" data-cle="stock"><span class="gl"></span><button type="button" aria-pressed="false">Masquer les ruptures</button></div></div>
+      <div class="filtres"><div class="g" data-cle="marque" role="group" aria-label="Marque"><span class="gl">Marque</span><button type="button" data-v="*" aria-pressed="true">Toutes</button></div><div class="g" data-cle="modele" role="group" aria-label="Modèle"><span class="gl">Modèle</span><button type="button" data-v="*" aria-pressed="true">Tous</button></div><div class="g" data-cle="nic" role="group" aria-label="Nicotine"><span class="gl">Nicotine</span><button type="button" data-v="*" aria-pressed="true">Tous</button></div><div class="g" data-cle="taf" role="group" aria-label="Taffs"><span class="gl">Taffs</span><button type="button" data-v="*" aria-pressed="true">Tous</button><button type="button" data-v="lt10" aria-pressed="false">&lt; 10K</button><button type="button" data-v="10-20" aria-pressed="false">10K – 20K</button><button type="button" data-v="20-40" aria-pressed="false">25K – 40K</button><button type="button" data-v="40p" aria-pressed="false">50K +</button></div><div class="g" data-cle="stock"><span class="gl"></span><button type="button" aria-pressed="false">Masquer les ruptures</button></div></div>
       <p class="resultat" id="resultat" aria-live="polite"></p>
       <!-- CATALOGUE : les produits viennent du fichier data/catalogue.json (modifiable depuis la page admin, Pages CMS).
            La page fabrique les cartes et les filtres à partir de ce fichier. -->
@@ -115,7 +115,7 @@
           <label class="champ"><span>Note (facultatif)</span><textarea name="message" rows="3" placeholder="Une saveur de remplacement, un horaire…"></textarea></label>
           <button class="bouton bouton--plein" type="submit">Envoyer ma commande sur WhatsApp</button>
           <p class="etat" id="etat" role="status" aria-live="polite" hidden></p>
-          <p class="form__note">En envoyant, tu confirmes avoir 18 ans ou plus. Prix et délai confirmés par Puff-Ivoire sur WhatsApp.</p>
+          <p class="form__note">En envoyant, tu confirmes avoir 18 ans ou plus. Prix et délai confirmés par MK sur WhatsApp.</p>
         </form>
       </div>
     </section>
@@ -135,12 +135,12 @@
 
   <!-- ===== SECTION pied : début ===== -->
   <footer class="pied">
-    <div><p class="pied__marque">Puff<span>—</span>Ivoire</p><p>Vente de puffs d’origine, livrées à Abidjan.<br>WhatsApp : +225&nbsp;05&nbsp;65&nbsp;11&nbsp;55&nbsp;37<br>Adresse et e-mail : Ivoirepuff225@gmail.com</p>
+    <div><p class="pied__marque" aria-label="MK"><svg viewBox="-40 -1175 1233 1214" aria-hidden="true" focusable="false"><g transform="scale(1,-1)" fill="currentColor"><path d="M20 0V660H273L322 140H325L368 660H612V0H467V520H464L392 0H240L168 520H165V0Z"/><path transform="translate(667,0)" d="M20 0V660H174V362Q191 387 203.5 415.5Q216 444 225.0 479.5Q234 515 240.0 559.5Q246 604 250 660H421Q418 604 406.5 553.0Q395 502 373.5 459.0Q352 416 320.5 382.5Q289 349 246 327V320Q278 319 305.0 313.0Q332 307 352.5 292.5Q373 278 386.0 250.0Q399 222 403 177L421 0H261L252 121Q248 178 241.0 209.0Q234 240 220.0 252.0Q206 264 182 264H174V0Z"/></g><path d="M976.7 -706.1 L980.8 -713.0 L983.4 -718.4 L985.3 -723.2 L986.9 -727.6 L988.1 -731.6 L989.1 -735.4 L990.0 -739.3 L990.9 -743.3 L991.5 -747.7 L992.0 -752.5 L992.3 -757.7 L992.2 -763.3 L991.9 -769.3 L991.3 -775.7 L990.3 -782.5 L989.1 -789.5 L987.6 -796.6 L985.9 -804.0 L983.6 -811.2 L980.2 -818.0 L976.7 -824.7 L973.2 -831.6 L969.7 -838.5 L966.4 -845.5 L963.2 -852.6 L960.3 -859.7 L957.6 -867.0 L955.3 -874.3 L953.4 -881.7 L951.9 -889.3 L951.0 -897.0 L950.8 -904.7 L951.2 -912.5 L952.4 -920.4 L954.4 -928.2 L957.2 -936.0 L961.0 -943.7 L965.6 -951.3 L971.1 -958.7 L977.5 -965.9 L982.9 -971.4 L988.4 -976.6 L993.9 -981.4 L999.4 -986.0 L1004.9 -990.2 L1010.4 -994.1 L1015.9 -997.8 L1021.3 -1001.3 L1026.6 -1004.5 L1031.9 -1007.5 L1037.2 -1010.3 L1042.3 -1013.0 L1047.3 -1015.5 L1052.2 -1017.9 L1057.0 -1020.2 L1061.6 -1022.4 L1066.1 -1024.5 L1070.4 -1026.6 L1074.6 -1028.7 L1078.6 -1030.7 L1082.4 -1032.7 L1086.0 -1034.8 L1089.4 -1036.9 L1092.6 -1039.0 L1095.5 -1041.2 L1098.3 -1043.5 L1100.8 -1045.9 L1103.1 -1048.4 L1105.2 -1051.1 L1107.0 -1054.0 L1108.6 -1057.1 L1109.9 -1060.4 L1111.0 -1064.0 L1111.8 -1068.0 L1112.3 -1072.2 L1112.4 -1076.8 L1112.2 -1081.8 L1111.6 -1087.1 L1110.7 -1092.8 L1109.5 -1098.9 L1109.5 -1098.9 L1111.5 -1093.0 L1113.1 -1087.4 L1114.3 -1082.1 L1115.2 -1077.0 L1115.6 -1072.2 L1115.7 -1067.7 L1115.5 -1063.3 L1114.9 -1059.1 L1114.0 -1055.1 L1112.7 -1051.3 L1111.1 -1047.6 L1109.1 -1044.1 L1106.9 -1040.8 L1104.4 -1037.6 L1101.6 -1034.5 L1098.6 -1031.6 L1095.4 -1028.7 L1092.0 -1026.0 L1088.4 -1023.3 L1084.6 -1020.7 L1080.7 -1018.1 L1076.7 -1015.5 L1072.5 -1012.9 L1068.2 -1010.3 L1063.8 -1007.6 L1059.3 -1004.9 L1054.8 -1002.1 L1050.1 -999.2 L1045.5 -996.2 L1040.8 -993.1 L1036.0 -989.8 L1031.3 -986.4 L1026.5 -982.8 L1021.8 -979.0 L1017.0 -975.0 L1012.3 -970.8 L1007.6 -966.4 L1003.0 -961.7 L998.4 -956.7 L993.9 -951.4 L988.9 -945.0 L984.9 -938.9 L981.8 -933.0 L979.4 -927.3 L977.8 -921.7 L976.8 -916.2 L976.4 -910.7 L976.5 -905.3 L977.2 -899.8 L978.2 -894.2 L979.7 -888.5 L981.7 -882.8 L984.0 -876.9 L986.6 -871.0 L989.6 -864.9 L992.9 -858.8 L996.4 -852.5 L1000.0 -846.2 L1003.8 -839.8 L1007.7 -833.3 L1011.7 -826.7 L1016.7 -820.6 L1022.1 -814.5 L1027.4 -808.3 L1032.6 -801.8 L1037.6 -794.9 L1042.3 -787.8 L1046.6 -780.1 L1050.4 -772.0 L1053.6 -763.4 L1056.1 -754.3 L1057.6 -744.7 L1058.1 -734.7 L1057.4 -724.4 L1055.5 -714.0 L1052.3 -703.7 L1047.7 -693.6 L1041.9 -683.8 L1035.0 -674.5 L1027.7 -666.7Z" fill="var(--ambre)"/></svg></p><p>Vente de puffs d’origine, livrées à Abidjan.<br>WhatsApp : +225&nbsp;05&nbsp;65&nbsp;11&nbsp;55&nbsp;37</p>
     <!-- RÉSEAUX SOCIAUX : quand les comptes existent, remplacer chaque href="#" par l'adresse de la page,
-      par exemple https://www.tiktok.com/@puffivoire , https://www.instagram.com/puffivoire , https://www.facebook.com/puffivoire
+      par exemple https://www.tiktok.com/@nom-du-compte , https://www.instagram.com/nom-du-compte , https://www.facebook.com/nom-de-la-page
       WhatsApp (4e icône) : lien d'invitation du groupe ou de la communauté, par exemple https://chat.whatsapp.com/XXXXXXXX
       Tant qu'un lien vaut "#", le clic ne fait rien (rien ne s'ouvre). -->
-    <ul class="reseaux" aria-label="Puff-Ivoire sur les réseaux sociaux">
+    <ul class="reseaux" aria-label="MK sur les réseaux sociaux">
     <li><a href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
     <li><a href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
     <li><a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg class="plein" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.38.04.76.11 1.14.2v3.32a8.6 8.6 0 0 0-.65-.03c-.24-.01-.49-.01-.73-.01-.71 0-1.26.1-1.68.31-.28.14-.51.35-.68.62-.26.42-.37 1-.37 1.75v1.3h3.92l-.39 2.1-.29 1.57h-3.24v8.24C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65z"/></svg></a></li>
@@ -148,12 +148,12 @@
     </ul></div>
     <p class="pied__sante">Ces produits contiennent de la nicotine, une substance qui crée une forte dépendance. Vente interdite aux moins de 18 ans.</p>
     <nav aria-label="Pied de page"><a href="#catalogue">Catalogue</a><br><a href="#commande">Commander</a><br><a href="#questions">Questions</a><br>Mentions légales : à compléter</nav>
-    <p class="pied__bas" style="text-align: center;">© 2026 Ivoire Puff — Tous droits réservés.</p>
+    <p class="pied__bas" style="text-align: center;">© 2026 MK — Tous droits réservés.</p>
   </footer>
   <!-- ===== SECTION pied : fin ===== -->
 
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/vendor/lenis.min.js"></script>
-  <script src="assets/js/site.js?v=v4-2"></script>
+  <script src="assets/js/site.js?v=mk-2"></script>
   </body>
   </html>

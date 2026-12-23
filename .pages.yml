@@ -1,4 +1,4 @@
-# Page admin de Puff-Ivoire : configuration de Pages CMS (https://app.pagescms.org).
+# Page admin de MK : configuration de Pages CMS (https://app.pagescms.org).
 # Le client modifie le catalogue dans un formulaire ; Pages CMS enregistre data/catalogue.json dans GitHub,
 # puis Vercel republie le site tout seul (environ 1 minute).
 

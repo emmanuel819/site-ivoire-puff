@@ -1,4 +1,4 @@
-PUFF-IVOIRE — GUIDE DE LA PAGE ADMIN
+MK — GUIDE DE LA PAGE ADMIN
 ====================================
 
 La page admin sert à modifier le catalogue sans toucher au code : ajouter une puff, changer un prix,

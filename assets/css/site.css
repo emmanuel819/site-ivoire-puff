@@ -1,4 +1,4 @@
-/* Puff-Ivoire — style B « Fil ambre » : Bricolage Grotesque, angles vifs 4 px, noir et blanc + un accent ambre.
+/* MK — style « Fil ambre » : Bricolage Grotesque, angles vifs 4 px, noir et blanc + un accent ambre.
    Sections : commun, age, film, catalogue, etapes, commande, questions, pied (mêmes repères dans index.html et site.js). */
 
 /* ===== SECTION commun : début ===== */
@@ -115,7 +115,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .chiffres__note { bottom: 4vh; white-space: normal; width: 80vw; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .cadre .k { transition: opacity .01s; } .intro h1 .ligne span { transform: none; } }
-/* titre du chapitre en arrière-plan, derrière la puff (même famille que le mot IVOIRE, en plus petit) :
+/* titre du chapitre en arrière-plan, derrière la puff (même famille que les grands titres, en plus petit) :
    lettres qui se mettent au point une à une, léger glissement selon le défilement ; la puff passe devant en transparence */
 .chapmots { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .cm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%) translateX(calc(var(--p, 0) * -2.4vw)); text-align: center; white-space: nowrap; }
@@ -382,7 +382,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 [data-mode="jour"] .hero__pause { background: rgba(255,255,255,.6); color: #1d1d1f; border-color: rgba(0,0,0,.15); }
 .accueil--video [data-in] { opacity: 0; }
 @media (max-width: 734px), (max-aspect-ratio: 1/1) {
-  .hero__video { object-position: 50% 40%; }
+  .hero__video { object-position: 60% 40%; }   /* la puff est à 60 % de la largeur de la vidéo : centrée sur téléphone */
   .hero__voile { background:
       linear-gradient(0deg, rgba(0,0,0,.93) 0%, rgba(0,0,0,.84) 50%, rgba(0,0,0,.5) 60%, rgba(0,0,0,0) 74%),
       linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 14%); }
@@ -407,3 +407,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* message affiché pendant le chargement de data/catalogue.json (ou s'il ne se charge pas) */
 .chargement { grid-column: 1 / -1; padding: 56px 0; text-align: center; color: var(--texte2); font-size: 15px; }
 /* ===== SECTION catalogue-donnees : fin ===== */
+
+/* ===== SECTION logo-mk : début ===== */
+/* logo MK (tracés de la police du site) : lettres en couleur du texte, volute de vapeur ambre ; s'adapte au mode jour */
+.gnav__logo { display: inline-flex; align-items: center; color: var(--texte); line-height: 0; }
+.gnav__logo svg { height: 34px; width: auto; display: block; }
+.pied__marque { color: var(--texte); line-height: 0; margin-bottom: 14px; }
+.pied__marque svg { height: 56px; width: auto; display: block; }
+@media (max-width: 734px) { .gnav__logo svg { height: 30px; } }
+/* ===== SECTION logo-mk : fin ===== */
