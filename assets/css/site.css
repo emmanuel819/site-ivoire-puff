@@ -411,8 +411,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ===== SECTION logo-mk : début ===== */
 /* logo MK (tracés de la police du site) : lettres en couleur du texte, volute de vapeur ambre ; s'adapte au mode jour */
 .gnav__logo { display: inline-flex; align-items: center; color: var(--texte); line-height: 0; }
-.gnav__logo svg { height: 34px; width: auto; display: block; }
+.gnav__logo svg { height: 58px; width: auto; display: block; }
+.gnav { height: 84px; }   /* logo MK mis en avant : barre plus haute */
 .pied__marque { color: var(--texte); line-height: 0; margin-bottom: 14px; }
-.pied__marque svg { height: 56px; width: auto; display: block; }
-@media (max-width: 734px) { .gnav__logo svg { height: 30px; } }
+.pied__marque svg { height: 76px; width: auto; display: block; }
+@media (max-width: 734px) { .gnav { height: 66px; } .gnav__logo svg { height: 44px; } }
 /* ===== SECTION logo-mk : fin ===== */

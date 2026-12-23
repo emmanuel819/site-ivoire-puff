@@ -13,7 +13,7 @@ assets/js/site.js        vidéo d'accueil, filtres, panier, commande WhatsApp
 data/catalogue.json      les produits (modifiés par le client avec Pages CMS)
 assets/img/catalogue/    photos des produits
 assets/img/logo/         logo MK (blanc, noir, icône)
-assets/video/hero.mp4    vidéo d'accueil : les sept puffs ATUS 100K en arc, animées en boucle (3D faite à partir de l'affiche MK)
+assets/video/hero.mp4    vidéo d'accueil : les grandes puffs de l'affiche MK (4 × 70 000, 2 × 100K), animées en boucle
 
 MODE JOUR / NUIT
 Le bouton soleil / lune en haut à droite change l'éclairage de tout le site. Le choix est gardé sur l'appareil.
